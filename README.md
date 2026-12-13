@@ -2,6 +2,8 @@
 
 Track monthly spending and see where the money goes. Everything stays in your browser.
 
+![Expense Tracker dashboard](expense-screenshot.png)
+
 ## Features
 
 - Add and delete expenses by category
