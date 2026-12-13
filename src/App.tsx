@@ -33,6 +33,7 @@ function App() {
   const [items, setItems] = useState<Expense[]>(load);
   const today = new Date().toISOString().slice(0, 10);
   const [month, setMonth] = useState(today.slice(0, 7));
+  const [filter, setFilter] = useState("All");
 
   useEffect(() => localStorage.setItem(KEY, JSON.stringify(items)), [items]);
 
@@ -57,6 +58,7 @@ function App() {
   };
 
   const current = inMonth(items, month).sort((a, b) => b.date.localeCompare(a.date));
+  const shown = filter === "All" ? current : current.filter((item) => item.category === filter);
 
   return (
     <main>
@@ -86,9 +88,13 @@ function App() {
       </section>
 
       <div className="card">
+        <select aria-label="Filter by category" value={filter} onChange={(e) => setFilter(e.target.value)}>
+          <option>All</option>
+          {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+        </select>
         <table>
           <tbody>
-            {current.map((item) => (
+            {shown.map((item) => (
               <tr key={item.id}>
                 <td>{item.date}</td>
                 <td>{item.category}</td>
@@ -101,7 +107,7 @@ function App() {
             ))}
           </tbody>
         </table>
-        {!current.length && <p className="muted">No expenses in this month.</p>}
+        {!shown.length && <p className="muted">No expenses to show.</p>}
       </div>
     </main>
   );
